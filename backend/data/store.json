@@ -24,7 +24,7 @@
       "sizes": [
         {
           "size": "40",
-          "stock": 8
+          "stock": 7
         },
         {
           "size": "41",
@@ -49,7 +49,7 @@
       "sizes": [
         {
           "size": "40",
-          "stock": 2
+          "stock": 1
         },
         {
           "size": "41",
@@ -118,6 +118,52 @@
     }
   ],
   "transactions": [
+    {
+      "id": "NOTA-011",
+      "createdAt": "2026-12-12T12:36:55.610Z",
+      "cashierId": "usr_kasir",
+      "cashierName": "Staff Kasir",
+      "cashierRole": "cashier",
+      "customerName": "Pelanggan Umum",
+      "items": [
+        {
+          "productId": "NK-01",
+          "name": "Nike Air Force 1 '07 White",
+          "brand": "Nike",
+          "size": "40",
+          "price": 1549000,
+          "quantity": 1,
+          "subtotal": 1549000
+        }
+      ],
+      "total": 1549000,
+      "amountPaid": 1549000,
+      "change": 0,
+      "paymentMethod": "Tunai"
+    },
+    {
+      "id": "NOTA-010",
+      "createdAt": "2026-12-12T12:21:40.855Z",
+      "cashierId": "usr_admin",
+      "cashierName": "Administrator",
+      "cashierRole": "admin",
+      "customerName": "Pelanggan Umum",
+      "items": [
+        {
+          "productId": "NK-02",
+          "name": "Nike Dunk Low Retro 'Panda'",
+          "brand": "Nike",
+          "size": "40",
+          "price": 1850000,
+          "quantity": 1,
+          "subtotal": 1850000
+        }
+      ],
+      "total": 1850000,
+      "amountPaid": 1850000,
+      "change": 0,
+      "paymentMethod": "Tunai"
+    },
     {
       "id": "NOTA-009",
       "createdAt": "2026-12-12T12:00:31.916Z",

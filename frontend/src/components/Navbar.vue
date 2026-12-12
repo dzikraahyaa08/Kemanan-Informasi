@@ -21,6 +21,7 @@
         </router-link>
 
         <router-link
+          v-if="authStore.isAdmin"
           to="/audit"
           class="px-3 py-1.5 rounded-xl transition flex items-center gap-1"
           :class="$route.path === '/audit' ? 'bg-[#faf4e6] text-[#a0772f] font-bold border border-[#e8d6b0]' : 'text-slate-500 hover:text-slate-800'"

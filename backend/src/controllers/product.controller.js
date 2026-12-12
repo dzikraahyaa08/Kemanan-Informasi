@@ -11,22 +11,26 @@ export const productController = {
   /**
    * Mengambil daftar produk sepatu Nike (GET /api/products)
    */
-  getProducts: (req, res) => {
-    const { search } = req.query;
-    let products = db.getProducts();
+  getProducts: async (req, res, next) => {
+    try {
+      const { search } = req.query;
+      let products = await db.getProducts();
 
-    // Jika ada kata kunci pencarian, saring berdasarkan nama atau merk sepatu
-    if (search) {
-      const q = search.toLowerCase();
-      products = products.filter(
-        p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
-      );
+      // Jika ada kata kunci pencarian, saring berdasarkan nama atau merk sepatu
+      if (search) {
+        const q = search.toLowerCase();
+        products = products.filter(
+          p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
+        );
+      }
+
+      return res.json({
+        success: true,
+        count: products.length,
+        data: products
+      });
+    } catch (err) {
+      return next(err);
     }
-
-    return res.json({
-      success: true,
-      count: products.length,
-      data: products
-    });
   }
 };

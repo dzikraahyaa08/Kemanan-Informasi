@@ -12,9 +12,11 @@ export const auditController = {
   /**
    * Mengambil daftar log audit beserta statistik ringkasan (GET /api/audit)
    */
-  getAuditLogs: (req, res) => {
-    const { search, severity, category } = req.query;
-    let list = db.getAuditLogs();
+  getAuditLogs: async (req, res, next) => {
+    try {
+      const { search, severity, category } = req.query;
+      const allLogs = await db.getAuditLogs();
+      let list = [...allLogs];
 
     // Filter berdasarkan Kategori 5A (Authentication, Authorization, Accounting, Auditing, Availability)
     if (category && category !== 'Semua Kategori') {
@@ -38,7 +40,6 @@ export const auditController = {
     }
 
     // Hitung 4 angka statistik KPI untuk kartu di halaman Audit Keamanan (A5)
-    const allLogs = db.getAuditLogs();
     const stats = {
       total: allLogs.length,
       loginSuccess: allLogs.filter(l => l.action === 'AUTH_LOGIN_SUCCESS').length,
@@ -52,56 +53,67 @@ export const auditController = {
       stats,
       data: list
     });
+    } catch (err) {
+      return next(err);
+    }
   },
 
   /**
    * Mereset daftar log audit ke data awal (POST /api/audit/reset)
    */
-  resetLogs: (req, res) => {
-    db.resetAuditLogs();
+  resetLogs: async (req, res, next) => {
+    try {
+      await db.resetAuditLogs();
 
-    // Catat siapa yang melakukan reset log ke dalam Audit Trail
-    db.addAuditLog({
-      actor: req.user.username,
-      role: req.user.role === 'admin' ? 'Administrator' : 'Staff Kasir',
-      category5A: 'Auditing',
-      action: 'AUDIT_RESET_LOG',
-      status: 'SUCCESS',
-      severity: 'WARNING',
-      description: `Log audit di-reset oleh pengguna ${req.user.name}`
-    });
+      // Catat siapa yang melakukan reset log ke dalam Audit Trail
+      await db.addAuditLog({
+        actor: req.user.username,
+        role: req.user.role === 'admin' ? 'Administrator' : 'Staff Kasir',
+        category5A: 'Auditing',
+        action: 'AUDIT_RESET_LOG',
+        status: 'SUCCESS',
+        severity: 'WARNING',
+        description: `Log audit di-reset oleh pengguna ${req.user.name}`
+      });
 
-    return res.json({
-      success: true,
-      message: 'Log audit berhasil di-reset.',
-      data: db.getAuditLogs()
-    });
+      return res.json({
+        success: true,
+        message: 'Log audit berhasil di-reset.',
+        data: await db.getAuditLogs()
+      });
+    } catch (err) {
+      return next(err);
+    }
   },
 
   /**
    * Mengekspor seluruh rekaman Audit Trail ke dalam file CSV (GET /api/audit/export)
    */
-  exportCSV: (req, res) => {
-    const logs = db.getAuditLogs();
-    let csv = 'ID,Waktu,Aktor,Peran,Kategori 5A,Aksi,Status,Tingkat,Keterangan\n';
+  exportCSV: async (req, res, next) => {
+    try {
+      const logs = await db.getAuditLogs();
+      let csv = 'ID,Waktu,Aktor,Peran,Kategori 5A,Aksi,Status,Tingkat,Keterangan\n';
 
-    for (const l of logs) {
-      csv += `"${l.id}","${l.timestamp}","${l.actor}","${l.role}","${l.category5A}","${l.action}","${l.status}","${l.severity}","${String(l.description || '').replace(/"/g, '""')}"\n`;
+      for (const l of logs) {
+        csv += `"${l.id}","${l.timestamp}","${l.actor}","${l.role}","${l.category5A}","${l.action}","${l.status}","${l.severity}","${String(l.description || '').replace(/"/g, '""')}"\n`;
+      }
+
+      // Catat aktivitas ekspor CSV ke dalam Audit Trail
+      await db.addAuditLog({
+        actor: req.user.username,
+        role: req.user.role === 'admin' ? 'Administrator' : 'Staff Kasir',
+        category5A: 'Auditing',
+        action: 'AUDIT_EXPORT_CSV',
+        status: 'SUCCESS',
+        severity: 'INFO',
+        description: `${req.user.name} mengekspor rekaman Audit Trail ke format CSV`
+      });
+
+      res.header('Content-Type', 'text/csv');
+      res.attachment('Audit_Keamanan_A5.csv');
+      return res.send(csv);
+    } catch (err) {
+      return next(err);
     }
-
-    // Catat aktivitas ekspor CSV ke dalam Audit Trail
-    db.addAuditLog({
-      actor: req.user.username,
-      role: req.user.role === 'admin' ? 'Administrator' : 'Staff Kasir',
-      category5A: 'Auditing',
-      action: 'AUDIT_EXPORT_CSV',
-      status: 'SUCCESS',
-      severity: 'INFO',
-      description: `${req.user.name} mengekspor rekaman Audit Trail ke format CSV`
-    });
-
-    res.header('Content-Type', 'text/csv');
-    res.attachment('Audit_Keamanan_A5.csv');
-    return res.send(csv);
   }
 };

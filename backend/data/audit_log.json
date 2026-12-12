@@ -1,5 +1,145 @@
 [
   {
+    "id": "LOG-1797079015612-637",
+    "timestamp": "2026-12-12T12:36:55.612Z",
+    "actor": "Staff Kasir",
+    "role": "Staff Kasir",
+    "category5A": "Accounting",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Kasir menyelesaikan transaksi nota NOTA-011 dengan total Rp 1.549.000",
+    "details": {
+      "invoiceId": "NOTA-011",
+      "total": 1549000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1797078887396-376",
+    "timestamp": "2026-12-12T12:34:47.396Z",
+    "actor": "kasir",
+    "role": "Staff Kasir",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun kasir berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797078836014-827",
+    "timestamp": "2026-12-12T12:33:56.014Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797078699350-116",
+    "timestamp": "2026-12-12T12:31:39.350Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797078100856-530",
+    "timestamp": "2026-12-12T12:21:40.856Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "category5A": "Accounting",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Kasir menyelesaikan transaksi nota NOTA-010 dengan total Rp 1.850.000",
+    "details": {
+      "invoiceId": "NOTA-010",
+      "total": 1850000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1797077969438-199",
+    "timestamp": "2026-12-12T12:19:29.438Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797077789846-745",
+    "timestamp": "2026-12-12T12:16:29.846Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOCKOUT_TRIGGERED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Keamanan Terpicu (A5 Authentication): Akun 'admin' dikunci selama 60 detik karena 3x percobaan gagal.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797077789845-377",
+    "timestamp": "2026-12-12T12:16:29.845Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-3)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797077789210-937",
+    "timestamp": "2026-12-12T12:16:29.210Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-2)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797077787466-522",
+    "timestamp": "2026-12-12T12:16:27.466Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-1)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797077687573-890",
+    "timestamp": "2026-12-12T12:14:47.573Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
     "id": "LOG-1797076876419-610",
     "timestamp": "2026-12-12T12:01:16.419Z",
     "actor": "kasir",

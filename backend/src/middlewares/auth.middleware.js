@@ -16,13 +16,13 @@ import { db } from '../db/database.js';
  * Jika tidak ada token atau token palsu/kedaluwarsa, akses langsung ditolak (401)
  * dan kejadiannya dicatat ke dalam Audit Log.
  */
-export function authenticateToken(req, res, next) {
+export async function authenticateToken(req, res, next) {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : null;
 
   // 1. Jika tidak membawa token sama sekali
   if (!token) {
-    db.addAuditLog({
+    await db.addAuditLog({
       actor: 'anonymous',
       role: 'Public',
       category5A: 'Authentication',
@@ -35,9 +35,9 @@ export function authenticateToken(req, res, next) {
   }
 
   // 2. Verifikasi tanda tangan digital (signature) dan masa berlaku token JWT
-  jwt.verify(token, JWT_SECRET, (err, decoded) => {
+  jwt.verify(token, JWT_SECRET, async (err, decoded) => {
     if (err) {
-      db.addAuditLog({
+      await db.addAuditLog({
         actor: 'anonymous',
         role: 'Public',
         category5A: 'Authentication',
@@ -50,9 +50,9 @@ export function authenticateToken(req, res, next) {
     }
 
     // 3. Pastikan pengguna pemilik token masih terdaftar secara sah di database
-    const fullUser = db.findUserById(decoded?.id) || db.findUserByUsername(decoded?.username);
+    const fullUser = (await db.findUserById(decoded?.id)) || (await db.findUserByUsername(decoded?.username));
     if (!fullUser) {
-      db.addAuditLog({
+      await db.addAuditLog({
         actor: decoded?.username || 'unknown',
         role: 'Public',
         category5A: 'Authentication',
@@ -80,9 +80,9 @@ export function authenticateToken(req, res, next) {
  * Memastikan hanya role tertentu (misalnya 'admin') yang boleh mengakses suatu fitur.
  */
 export function authorizeRoles(...allowedRoles) {
-  return (req, res, next) => {
+  return async (req, res, next) => {
     if (!req.user || !allowedRoles.includes(req.user.role)) {
-      db.addAuditLog({
+      await db.addAuditLog({
         actor: req.user?.username || 'anonymous',
         role: req.user?.role || 'Public',
         category5A: 'Authorization',

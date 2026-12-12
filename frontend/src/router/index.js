@@ -12,6 +12,7 @@ import { useAuthStore } from '../stores/auth';
 import LoginView from '../views/LoginView.vue';
 import PosView from '../views/PosView.vue';
 import AuditView from '../views/AuditView.vue';
+import ForbiddenView from '../views/ForbiddenView.vue';
 
 const routes = [
   {
@@ -34,7 +35,13 @@ const routes = [
     path: '/audit',
     name: 'Audit',
     component: AuditView,
-    meta: { requiresAuth: true } // Wajib login (Pilar A5: Auditing)
+    meta: { requiresAuth: true, allowedRoles: ['admin'] } // Hanya Admin (Pilar A5: Authorization 403)
+  },
+  {
+    path: '/403',
+    name: 'Forbidden',
+    component: ForbiddenView,
+    meta: { requiresAuth: true }
   }
 ];
 
@@ -50,6 +57,8 @@ router.beforeEach((to, from, next) => {
     next('/login'); // Lempar ke halaman login jika belum punya token
   } else if (to.meta.guestOnly && authStore.isAuthenticated) {
     next('/pos');   // Lempar ke halaman kasir jika sudah login
+  } else if (to.meta.allowedRoles && !to.meta.allowedRoles.includes(authStore.user?.role)) {
+    next('/403');   // Tolak akses jika peran tidak diizinkan (403 Forbidden)
   } else {
     next();
   }

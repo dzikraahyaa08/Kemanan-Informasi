@@ -13,6 +13,7 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { PORT } from './config/constants.js';
+import { db } from './db/database.js';
 import apiRouter from './routes/index.js';
 import { globalErrorHandler, notFoundHandler } from './middlewares/error.middleware.js';
 
@@ -43,7 +44,14 @@ if (fs.existsSync(frontendDist)) {
 // 5. Middleware Penanganan Error Global (mencegah kebocoran stack trace)
 app.use(globalErrorHandler);
 
-// 6. Jalankan server pada port yang ditentukan (default: 5000)
-app.listen(PORT, () => {
-  console.log(`Server Kasir & A5 berjalan di: http://localhost:${PORT}`);
-});
+// 6. Inisialisasi koneksi MySQL lalu jalankan server pada port yang ditentukan (default: 5000)
+db.init()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server Kasir & A5 berjalan di: http://localhost:${PORT}`);
+    });
+  })
+  .catch(err => {
+    console.error('Gagal terhubung ke database MySQL XAMPP:', err.message);
+    process.exit(1);
+  });

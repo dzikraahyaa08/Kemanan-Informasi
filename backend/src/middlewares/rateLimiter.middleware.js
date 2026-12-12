@@ -50,7 +50,7 @@ export function checkLoginLockout(req, res, next) {
  * Mencatat kegagalan login. Jika sudah mencapai 3 kali gagal, aktifkan Lockout 60 detik
  * dan rekam insiden tingkat CRITICAL ke dalam Audit Trail.
  */
-export function recordFailedAttempt(username) {
+export async function recordFailedAttempt(username) {
   const userKey = normalizeKey(username);
   const now = Date.now();
   const current = loginAttempts.get(userKey) || { count: 0, lockedUntil: 0 };
@@ -59,7 +59,7 @@ export function recordFailedAttempt(username) {
   const isCritical = current.count >= MAX_LOGIN_ATTEMPTS;
 
   // Catat kegagalan password ke dalam Audit Trail
-  db.addAuditLog({
+  await db.addAuditLog({
     actor: username,
     role: 'Public',
     category5A: 'Authentication',
@@ -75,7 +75,7 @@ export function recordFailedAttempt(username) {
     const lockSeconds = Math.ceil(LOCKOUT_DURATION_MS / 1000);
     loginAttempts.set(userKey, current);
 
-    db.addAuditLog({
+    await db.addAuditLog({
       actor: username,
       role: 'Public',
       category5A: 'Authentication',

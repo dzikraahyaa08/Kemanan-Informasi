@@ -25,15 +25,17 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Response Interceptor: Jika server menolak token (401/403), bersihkan sesi & arahkan ke /login
+// Response Interceptor: 401 -> sesi berakhir (kembali ke /login), 403 -> role ditolak (ke /403)
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && (error.response.status === 401 || error.response.status === 403)) {
-      if (window.location.pathname !== '/login') {
+    if (error.response) {
+      if (error.response.status === 401 && window.location.pathname !== '/login') {
         localStorage.removeItem('kv_pos_token');
         localStorage.removeItem('kv_pos_user');
         window.location.href = '/login';
+      } else if (error.response.status === 403 && window.location.pathname !== '/403') {
+        window.location.href = '/403';
       }
     }
     return Promise.reject(error);

@@ -18,16 +18,17 @@ import { db } from '../db/database.js';
  * (termasuk akumulasi item duplikat di keranjang), harga resmi dari database,
  * serta kecukupan uang pembayaran.
  */
-function verifyTransactionIntegrity(req, res, next) {
-  const { items, customerName, paymentMethod, amountPaid } = req.body;
+async function verifyTransactionIntegrity(req, res, next) {
+  try {
+    const { items, customerName, paymentMethod, amountPaid } = req.body;
 
-  const sanitizedItems = [];
-  const requestedQtyMap = new Map(); // Menjaga agar item duplikat tidak melewati batas stok
-  let authoritativeTotal = 0;
+    const sanitizedItems = [];
+    const requestedQtyMap = new Map(); // Menjaga agar item duplikat tidak melewati batas stok
+    let authoritativeTotal = 0;
 
-  for (const item of items) {
-    // 1. Cek apakah produk sepatu benar-benar ada di database
-    const product = db.getProductById(item.productId);
+    for (const item of items) {
+      // 1. Cek apakah produk sepatu benar-benar ada di database
+      const product = await db.getProductById(item.productId);
     if (!product) {
       return res.status(400).json({
         success: false,
@@ -94,7 +95,10 @@ function verifyTransactionIntegrity(req, res, next) {
     change: amountPaid - authoritativeTotal
   };
 
-  return next();
+    return next();
+  } catch (err) {
+    return next(err);
+  }
 }
 
 // Gabungkan validasi skema Joi + verifikasi integritas database dalam satu rantai middleware
