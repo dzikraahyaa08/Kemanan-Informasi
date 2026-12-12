@@ -1,0 +1,338 @@
+{
+  "users": [
+    {
+      "id": "usr_admin",
+      "username": "admin",
+      "password": "$2a$10$FS2i.chZVJF0/5O8KFuUEOWZo0g7Lw6CHkyHdVFEE1Tl4LYkrkIp.",
+      "name": "Administrator",
+      "role": "admin"
+    },
+    {
+      "id": "usr_kasir",
+      "username": "kasir",
+      "password": "$2a$10$FS2i.chZVJF0/5O8KFuUEOFVYu7/iMjY9l0KJIH41EibAZ8UpiD..",
+      "name": "Staff Kasir",
+      "role": "cashier"
+    }
+  ],
+  "products": [
+    {
+      "id": "NK-01",
+      "name": "Nike Air Force 1 '07 White",
+      "brand": "Nike",
+      "price": 1549000,
+      "sizes": [
+        {
+          "size": "40",
+          "stock": 8
+        },
+        {
+          "size": "41",
+          "stock": 11
+        },
+        {
+          "size": "42",
+          "stock": 15
+        },
+        {
+          "size": "43",
+          "stock": 8
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "NK-02",
+      "name": "Nike Dunk Low Retro 'Panda'",
+      "brand": "Nike",
+      "price": 1850000,
+      "sizes": [
+        {
+          "size": "40",
+          "stock": 2
+        },
+        {
+          "size": "41",
+          "stock": 14
+        },
+        {
+          "size": "42",
+          "stock": 10
+        },
+        {
+          "size": "43",
+          "stock": 6
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "NK-03",
+      "name": "Nike Air Jordan 1 Low",
+      "brand": "Nike",
+      "price": 2199000,
+      "sizes": [
+        {
+          "size": "40",
+          "stock": 5
+        },
+        {
+          "size": "41",
+          "stock": 8
+        },
+        {
+          "size": "42",
+          "stock": 10
+        },
+        {
+          "size": "43",
+          "stock": 4
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "NK-04",
+      "name": "Nike Air Max 90",
+      "brand": "Nike",
+      "price": 1799000,
+      "sizes": [
+        {
+          "size": "40",
+          "stock": 6
+        },
+        {
+          "size": "41",
+          "stock": 9
+        },
+        {
+          "size": "42",
+          "stock": 11
+        },
+        {
+          "size": "43",
+          "stock": 5
+        }
+      ],
+      "image": "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "NOTA-009",
+      "createdAt": "2026-12-12T12:00:31.916Z",
+      "cashierId": "usr_admin",
+      "cashierName": "Administrator",
+      "cashierRole": "admin",
+      "customerName": "Pelanggan Umum",
+      "items": [
+        {
+          "productId": "NK-02",
+          "name": "Nike Dunk Low Retro 'Panda'",
+          "brand": "Nike",
+          "size": "40",
+          "price": 1850000,
+          "quantity": 1,
+          "subtotal": 1850000
+        }
+      ],
+      "total": 1850000,
+      "amountPaid": 1850000,
+      "change": 0,
+      "paymentMethod": "Tunai"
+    },
+    {
+      "id": "NOTA-008",
+      "createdAt": "2026-11-25T03:05:21.413Z",
+      "cashierId": "usr_kasir",
+      "cashierName": "Staff Kasir",
+      "cashierRole": "cashier",
+      "customerName": "Budi Santoso",
+      "items": [
+        {
+          "productId": "NK-01",
+          "name": "Nike Air Force 1 '07 White",
+          "brand": "Nike",
+          "size": "40",
+          "price": 1549000,
+          "quantity": 1,
+          "subtotal": 1549000
+        }
+      ],
+      "total": 1549000,
+      "amountPaid": 2000000,
+      "change": 451000,
+      "paymentMethod": "Tunai"
+    },
+    {
+      "id": "NOTA-007",
+      "createdAt": "2026-11-25T03:03:34.780Z",
+      "cashierId": "usr_kasir",
+      "cashierName": "Staff Kasir",
+      "cashierRole": "cashier",
+      "customerName": "Budi Santoso",
+      "items": [
+        {
+          "productId": "NK-01",
+          "name": "Nike Air Force 1 '07 White",
+          "brand": "Nike",
+          "size": "40",
+          "price": 1549000,
+          "quantity": 1,
+          "subtotal": 1549000
+        }
+      ],
+      "total": 1549000,
+      "amountPaid": 2000000,
+      "change": 451000,
+      "paymentMethod": "Tunai"
+    },
+    {
+      "id": "NOTA-006",
+      "createdAt": "2026-11-25T02:22:24.475Z",
+      "cashierId": "usr_admin",
+      "cashierName": "Administrator",
+      "customerName": "Pelanggan Umum",
+      "items": [
+        {
+          "productId": "NK-02",
+          "name": "Nike Dunk Low Retro 'Panda'",
+          "size": "40",
+          "price": 1850000,
+          "quantity": 1,
+          "subtotal": 1850000
+        }
+      ],
+      "total": 1850000,
+      "amountPaid": 1850000,
+      "change": 0,
+      "paymentMethod": "Tunai"
+    },
+    {
+      "id": "NOTA-005",
+      "createdAt": "2026-11-24T09:55:34.391Z",
+      "cashierId": "usr_admin",
+      "cashierName": "Administrator",
+      "customerName": "Pelanggan Umum",
+      "items": [
+        {
+          "productId": "NK-02",
+          "name": "Nike Dunk Low Retro 'Panda'",
+          "size": "40",
+          "price": 1850000,
+          "quantity": 1,
+          "subtotal": 1850000
+        }
+      ],
+      "total": 1850000,
+      "amountPaid": 1850000,
+      "change": 0,
+      "paymentMethod": "Tunai"
+    },
+    {
+      "id": "NOTA-004",
+      "createdAt": "2026-11-24T09:41:52.250Z",
+      "cashierId": "usr_admin",
+      "cashierName": "Administrator",
+      "customerName": "Pelanggan Umum",
+      "customerPhone": "-",
+      "items": [
+        {
+          "productId": "NK-02",
+          "name": "Nike Dunk Low Retro 'Panda'",
+          "size": "40",
+          "price": 1850000,
+          "quantity": 1,
+          "subtotal": 1850000
+        }
+      ],
+      "subtotal": 1850000,
+      "discount": 0,
+      "total": 1850000,
+      "paymentMethod": "Tunai",
+      "amountPaid": 1850000,
+      "change": 0,
+      "notes": ""
+    },
+    {
+      "id": "NOTA-003",
+      "createdAt": "2026-11-24T08:24:14.518Z",
+      "cashierId": "usr_kasir",
+      "cashierName": "Staff Kasir",
+      "customerName": "Budi Test",
+      "customerPhone": "-",
+      "items": [
+        {
+          "productId": "NK-01",
+          "name": "Nike Air Force 1",
+          "size": "41",
+          "price": 1549000,
+          "quantity": 1,
+          "subtotal": 1549000
+        }
+      ],
+      "subtotal": 1549000,
+      "discount": 0,
+      "total": 1549000,
+      "paymentMethod": "Tunai",
+      "amountPaid": 2000000,
+      "change": 451000,
+      "notes": ""
+    },
+    {
+      "id": "NOTA-002",
+      "createdAt": "2026-11-24T08:21:26.883Z",
+      "cashierId": "usr_kasir",
+      "cashierName": "Staff Kasir",
+      "customerName": "Pelanggan Umum",
+      "customerPhone": "-",
+      "items": [
+        {
+          "productId": "NK-02",
+          "name": "Nike Dunk Low Retro 'Panda'",
+          "size": "40",
+          "price": 1850000,
+          "quantity": 1,
+          "subtotal": 1850000
+        }
+      ],
+      "subtotal": 1850000,
+      "discount": 0,
+      "total": 1850000,
+      "paymentMethod": "Tunai",
+      "amountPaid": 1870000,
+      "change": 20000,
+      "notes": ""
+    },
+    {
+      "id": "NOTA-001",
+      "createdAt": "2026-11-24T08:18:00.470Z",
+      "cashierId": "usr_kasir",
+      "cashierName": "Staff Kasir",
+      "customerName": "Pelanggan Umum",
+      "customerPhone": "-",
+      "items": [
+        {
+          "productId": "NK-02",
+          "name": "Nike Dunk Low Retro 'Panda'",
+          "size": "40",
+          "price": 1850000,
+          "quantity": 1,
+          "subtotal": 1850000
+        }
+      ],
+      "subtotal": 1850000,
+      "discount": 0,
+      "total": 1850000,
+      "paymentMethod": "Tunai",
+      "amountPaid": 1850000,
+      "change": 0,
+      "notes": ""
+    }
+  ],
+  "storeSettings": {
+    "storeName": "Nike Store POS",
+    "address": "Jl. Sudirman No. 45, Jakarta",
+    "phone": "0812-3456-7890"
+  }
+}

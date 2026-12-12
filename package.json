@@ -1,0 +1,11 @@
+{
+  "name": "kicksvault-pos-root",
+  "version": "1.0.0",
+  "description": "Aplikasi Web Kasir Sepatu Branded (Vue 3 + Node.js Express)",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build"
+  }
+}

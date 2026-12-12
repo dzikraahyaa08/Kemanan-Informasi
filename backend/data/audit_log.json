@@ -1,0 +1,1097 @@
+[
+  {
+    "id": "LOG-1797076876419-610",
+    "timestamp": "2026-12-12T12:01:16.419Z",
+    "actor": "kasir",
+    "role": "Staff Kasir",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun kasir berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797076861497-975",
+    "timestamp": "2026-12-12T12:01:01.497Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'kasir' (Percobaan ke-1)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1797076831969-821",
+    "timestamp": "2026-12-12T12:00:31.969Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "category5A": "Accounting",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Kasir menyelesaikan transaksi nota NOTA-009 dengan total Rp 1.850.000",
+    "details": {
+      "invoiceId": "NOTA-009",
+      "total": 1850000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1797076811216-792",
+    "timestamp": "2026-12-12T12:00:11.216Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1796469667662-805",
+    "timestamp": "2026-12-05T11:21:07.662Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOCKOUT_TRIGGERED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Keamanan Terpicu (A5 Authentication): Akun 'admin' dikunci selama 60 detik karena 3x percobaan gagal.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1796469667660-33",
+    "timestamp": "2026-12-05T11:21:07.660Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-3)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1796469667065-276",
+    "timestamp": "2026-12-05T11:21:07.065Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-2)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1796469666210-125",
+    "timestamp": "2026-12-05T11:21:06.210Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-1)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1796469657370-430",
+    "timestamp": "2026-12-05T11:20:57.370Z",
+    "actor": "anonymous",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_TOKEN_INVALID",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Akses ditolak ke /api/products: Token tidak valid atau sesi kedaluwarsa.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1796308658176-895",
+    "timestamp": "2026-12-03T14:37:38.176Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Auditing",
+    "action": "AUDIT_EXPORT_CSV",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Administrator mengekspor rekaman Audit Trail ke format CSV",
+    "details": {}
+  },
+  {
+    "id": "LOG-1796308234913-606",
+    "timestamp": "2026-12-03T14:30:34.913Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1796308184799-821",
+    "timestamp": "2026-12-03T14:29:44.799Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575921438-443",
+    "timestamp": "2026-11-25T03:05:21.438Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Auditing",
+    "action": "AUDIT_EXPORT_CSV",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Administrator mengekspor rekaman Audit Trail ke format CSV",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575921414-643",
+    "timestamp": "2026-11-25T03:05:21.414Z",
+    "actor": "Staff Kasir",
+    "role": "Staff Kasir",
+    "category5A": "Accounting",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Kasir menyelesaikan transaksi nota NOTA-008 dengan total Rp 1.549.000",
+    "details": {
+      "invoiceId": "NOTA-008",
+      "total": 1549000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1795575921362-317",
+    "timestamp": "2026-11-25T03:05:21.362Z",
+    "actor": "anonymous",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_TOKEN_MISSING",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Akses ditolak ke /api/products: Token autentikasi tidak ditemukan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575921357-924",
+    "timestamp": "2026-11-25T03:05:21.357Z",
+    "actor": "kasir",
+    "role": "Staff Kasir",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun kasir berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575921231-481",
+    "timestamp": "2026-11-25T03:05:21.231Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575839531-975",
+    "timestamp": "2026-11-25T03:03:59.531Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575814793-776",
+    "timestamp": "2026-11-25T03:03:34.793Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Auditing",
+    "action": "AUDIT_EXPORT_CSV",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Administrator mengekspor rekaman Audit Trail ke format CSV",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575814781-796",
+    "timestamp": "2026-11-25T03:03:34.781Z",
+    "actor": "Staff Kasir",
+    "role": "Staff Kasir",
+    "category5A": "Accounting",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Kasir menyelesaikan transaksi nota NOTA-007 dengan total Rp 1.549.000",
+    "details": {
+      "invoiceId": "NOTA-007",
+      "total": 1549000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1795575814741-393",
+    "timestamp": "2026-11-25T03:03:34.741Z",
+    "actor": "anonymous",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_TOKEN_MISSING",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Akses ditolak ke /api/products: Token autentikasi tidak ditemukan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575814736-444",
+    "timestamp": "2026-11-25T03:03:34.736Z",
+    "actor": "kasir",
+    "role": "Staff Kasir",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun kasir berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795575814615-565",
+    "timestamp": "2026-11-25T03:03:34.615Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795574528826-498",
+    "timestamp": "2026-11-25T02:42:08.826Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795573344503-63",
+    "timestamp": "2026-11-25T02:22:24.503Z",
+    "actor": "Administrator",
+    "role": "Staff Kasir",
+    "category5A": "Accounting",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Kasir menyelesaikan transaksi nota NOTA-006 dengan total Rp 1.850.000",
+    "details": {
+      "invoiceId": "NOTA-006",
+      "total": 1850000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1795573199855-69",
+    "timestamp": "2026-11-25T02:19:59.855Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795573132134-629",
+    "timestamp": "2026-11-25T02:18:52.134Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOCKOUT_TRIGGERED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Keamanan Terpicu (A5 Authentication): Akun 'admin' dikunci selama 60 detik karena 3x percobaan gagal.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795573132131-411",
+    "timestamp": "2026-11-25T02:18:52.131Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-3)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795573131460-271",
+    "timestamp": "2026-11-25T02:18:51.460Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-2)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795573130495-549",
+    "timestamp": "2026-11-25T02:18:50.495Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-1)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795514134430-724",
+    "timestamp": "2026-11-24T09:55:34.430Z",
+    "actor": "Administrator",
+    "role": "Staff Kasir",
+    "category5A": "Accounting",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Kasir menyelesaikan transaksi nota NOTA-005 dengan total Rp 1.850.000",
+    "details": {
+      "invoiceId": "NOTA-005",
+      "total": 1850000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1795513312279-613",
+    "timestamp": "2026-11-24T09:41:52.279Z",
+    "actor": "Administrator",
+    "role": "Staff Kasir",
+    "category5A": "Accounting",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Kasir menyelesaikan transaksi nota NOTA-004 dengan total Rp 1.850.000",
+    "details": {
+      "invoiceId": "NOTA-004",
+      "total": 1850000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1795513284106-429",
+    "timestamp": "2026-11-24T09:41:24.106Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795513208086-398",
+    "timestamp": "2026-11-24T09:40:08.086Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795513138396-53",
+    "timestamp": "2026-11-24T09:38:58.396Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOCKOUT_TRIGGERED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Keamanan Terpicu (A5 Authentication): Akun 'admin' dikunci selama 60 detik karena 3x percobaan gagal.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795513138395-975",
+    "timestamp": "2026-11-24T09:38:58.395Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-4)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795513076465-30",
+    "timestamp": "2026-11-24T09:37:56.465Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOCKOUT_TRIGGERED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Keamanan Terpicu (A5 Authentication): Akun 'admin' dikunci selama 60 detik karena 3x percobaan gagal.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795513076464-587",
+    "timestamp": "2026-11-24T09:37:56.464Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "CRITICAL",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-3)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795513075283-594",
+    "timestamp": "2026-11-24T09:37:55.283Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-2)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795513072531-805",
+    "timestamp": "2026-11-24T09:37:52.531Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-1)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795513033081-662",
+    "timestamp": "2026-11-24T09:37:13.081Z",
+    "actor": "admin",
+    "role": "Administrator",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_SUCCESS",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "Autentikasi akun admin berhasil. Sesi token JWT diterbitkan.",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795512900123-895",
+    "timestamp": "2026-11-24T09:35:00.123Z",
+    "actor": "admin",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN_FAILED",
+    "status": "FAILED",
+    "severity": "WARNING",
+    "description": "Percobaan login gagal untuk user 'admin' (Percobaan ke-1)",
+    "details": {}
+  },
+  {
+    "id": "LOG-1795512478161-883",
+    "timestamp": "2026-11-24T09:27:58.161Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "{\"role\":\"cashier\",\"name\":\"Staff Kasir\"}",
+    "details": {
+      "role": "cashier",
+      "name": "Staff Kasir"
+    }
+  },
+  {
+    "id": "LOG-1795512474610-936",
+    "timestamp": "2026-11-24T09:27:54.610Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795512473333-982",
+    "timestamp": "2026-11-24T09:27:53.333Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795512472147-247",
+    "timestamp": "2026-11-24T09:27:52.147Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795512470970-697",
+    "timestamp": "2026-11-24T09:27:50.970Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795512469717-1",
+    "timestamp": "2026-11-24T09:27:49.717Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795512467950-727",
+    "timestamp": "2026-11-24T09:27:47.950Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795512465935-344",
+    "timestamp": "2026-11-24T09:27:45.935Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795512463399-611",
+    "timestamp": "2026-11-24T09:27:43.399Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795510383831-802",
+    "timestamp": "2026-11-24T08:53:03.831Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795510383200-434",
+    "timestamp": "2026-11-24T08:53:03.200Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795510382499-207",
+    "timestamp": "2026-11-24T08:53:02.499Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795510381679-491",
+    "timestamp": "2026-11-24T08:53:01.679Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795510380906-14",
+    "timestamp": "2026-11-24T08:53:00.906Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795510380092-525",
+    "timestamp": "2026-11-24T08:53:00.092Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795510378845-910",
+    "timestamp": "2026-11-24T08:52:58.845Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795510375472-657",
+    "timestamp": "2026-11-24T08:52:55.472Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509346477-575",
+    "timestamp": "2026-11-24T08:35:46.477Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "{\"role\":\"cashier\",\"name\":\"Staff Kasir\"}",
+    "details": {
+      "role": "cashier",
+      "name": "Staff Kasir"
+    }
+  },
+  {
+    "id": "LOG-1795509340066-186",
+    "timestamp": "2026-11-24T08:35:40.066Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509322454-975",
+    "timestamp": "2026-11-24T08:35:22.454Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509315885-745",
+    "timestamp": "2026-11-24T08:35:15.885Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509311065-562",
+    "timestamp": "2026-11-24T08:35:11.065Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509305079-88",
+    "timestamp": "2026-11-24T08:35:05.079Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509289730-302",
+    "timestamp": "2026-11-24T08:34:49.730Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "{\"role\":\"cashier\",\"name\":\"Staff Kasir\"}",
+    "details": {
+      "role": "cashier",
+      "name": "Staff Kasir"
+    }
+  },
+  {
+    "id": "LOG-1795509264281-695",
+    "timestamp": "2026-11-24T08:34:24.282Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "{\"role\":\"cashier\",\"name\":\"Staff Kasir\"}",
+    "details": {
+      "role": "cashier",
+      "name": "Staff Kasir"
+    }
+  },
+  {
+    "id": "LOG-1795509072476-392",
+    "timestamp": "2026-11-24T08:31:12.476Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509067948-447",
+    "timestamp": "2026-11-24T08:31:07.948Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509062375-656",
+    "timestamp": "2026-11-24T08:31:02.375Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509058278-974",
+    "timestamp": "2026-11-24T08:30:58.278Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509054345-302",
+    "timestamp": "2026-11-24T08:30:54.345Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509050422-241",
+    "timestamp": "2026-11-24T08:30:50.422Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509048822-119",
+    "timestamp": "2026-11-24T08:30:48.822Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509041714-698",
+    "timestamp": "2026-11-24T08:30:41.714Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509038607-597",
+    "timestamp": "2026-11-24T08:30:38.607Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795509036498-934",
+    "timestamp": "2026-11-24T08:30:36.498Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795508743699-748",
+    "timestamp": "2026-11-24T08:25:43.699Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795508733912-399",
+    "timestamp": "2026-11-24T08:25:33.912Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795508721847-257",
+    "timestamp": "2026-11-24T08:25:21.847Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "FAILED",
+    "severity": "INFO",
+    "description": "{\"reason\":\"Password salah\"}",
+    "details": {
+      "reason": "Password salah"
+    }
+  },
+  {
+    "id": "LOG-1795508654519-605",
+    "timestamp": "2026-11-24T08:24:14.519Z",
+    "actor": "Staff Kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "TRANSACTION_CHECKOUT",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "{\"invoiceId\":\"NOTA-003\",\"total\":1549000,\"itemCount\":1}",
+    "details": {
+      "invoiceId": "NOTA-003",
+      "total": 1549000,
+      "itemCount": 1
+    }
+  },
+  {
+    "id": "LOG-1795508654493-904",
+    "timestamp": "2026-11-24T08:24:14.493Z",
+    "actor": "kasir",
+    "role": "Public",
+    "category5A": "Authentication",
+    "action": "AUTH_LOGIN",
+    "status": "SUCCESS",
+    "severity": "INFO",
+    "description": "{\"role\":\"cashier\",\"name\":\"Staff Kasir\"}",
+    "details": {
+      "role": "cashier",
+      "name": "Staff Kasir"
+    }
+  }
+]
