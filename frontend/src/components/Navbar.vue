@@ -1,30 +1,46 @@
 <template>
-  <header class="bg-white border-b border-slate-100 sticky top-0 z-30 shadow-2xs font-sans">
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm font-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       
       <!-- Logo Merek Toko -->
-      <div class="flex items-center gap-2.5">
-        <span class="text-xl">👟</span>
-        <h1 class="font-bold text-sm text-slate-800 tracking-tight">
-          Nike Store <span class="text-[#c5a467] font-extrabold">LUXURY POS</span>
-        </h1>
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg font-black shadow-xs">
+          👟
+        </div>
+        <div>
+          <h1 class="font-black text-sm tracking-tight leading-none text-white">
+            KicksVault <span class="text-amber-400">NIKE STORE</span>
+          </h1>
+          <p class="text-[10px] text-slate-400 mt-0.5">Official Retail POS &bull; A5 Security</p>
+        </div>
       </div>
 
-      <!-- Tab Navigasi Utama (Kasir POS & Audit Keamanan A5) -->
-      <nav class="flex items-center gap-1.5 text-xs font-semibold">
+      <!-- Tab Navigasi Utama -->
+      <nav class="flex items-center gap-2 text-xs font-semibold">
+        <router-link
+          v-if="authStore.isAdmin"
+          to="/admin"
+          class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
+          :class="$route.path === '/admin' ? 'bg-amber-400 text-slate-950 font-bold shadow-xs' : 'text-slate-300 hover:text-white hover:bg-slate-800'"
+        >
+          <span>📦</span>
+          <span>Admin &amp; Stok</span>
+        </router-link>
+
         <router-link
           to="/pos"
-          class="px-3 py-1.5 rounded-xl transition"
-          :class="$route.path === '/pos' ? 'bg-[#faf4e6] text-[#a0772f] font-bold border border-[#e8d6b0]' : 'text-slate-500 hover:text-slate-800'"
+          class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
+          :class="$route.path === '/pos' ? 'bg-amber-400 text-slate-950 font-bold shadow-xs' : 'text-slate-300 hover:text-white hover:bg-slate-800'"
         >
-          🛒 Kasir POS
+          <span>🛒</span>
+          <span>Kasir POS</span>
         </router-link>
 
         <router-link
           v-if="authStore.isAdmin"
           to="/audit"
-          class="px-3 py-1.5 rounded-xl transition flex items-center gap-1"
-          :class="$route.path === '/audit' ? 'bg-[#faf4e6] text-[#a0772f] font-bold border border-[#e8d6b0]' : 'text-slate-500 hover:text-slate-800'"
+          class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5"
+          :class="$route.path === '/audit' ? 'bg-amber-400 text-slate-950 font-bold shadow-xs' : 'text-slate-300 hover:text-white hover:bg-slate-800'"
         >
           <span>🛡️</span>
           <span>Audit Keamanan (A5)</span>
@@ -33,13 +49,20 @@
 
       <!-- Informasi Peran Pengguna & Tombol Keluar -->
       <div class="flex items-center gap-3 text-xs">
-        <span class="text-slate-500 hidden sm:inline">
-          {{ authStore.user?.role === 'admin' ? 'Administrator' : 'Staff Kasir' }} (<strong>{{ authStore.user?.name || 'Kasir' }}</strong>)
-        </span>
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700">
+          <span
+            class="w-2 h-2 rounded-full"
+            :class="authStore.isAdmin ? 'bg-emerald-400' : 'bg-amber-400'"
+          ></span>
+          <span class="text-slate-300">
+            {{ authStore.user?.role === 'admin' ? 'Admin' : 'Kasir' }}:
+            <strong class="text-white">{{ authStore.user?.name || 'Kasir' }}</strong>
+          </span>
+        </div>
 
         <button
           @click="handleLogout"
-          class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-700 text-slate-600 font-semibold border border-slate-200 transition"
+          class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500 text-red-300 hover:text-white font-semibold border border-red-500/30 transition"
         >
           Keluar
         </button>

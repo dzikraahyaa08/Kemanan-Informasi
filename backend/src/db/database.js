@@ -263,6 +263,70 @@ class Database {
   }
 
   /**
+   * Menambahkan produk sepatu Nike baru beserta stok per ukuran ke MySQL (Khusus Admin)
+   */
+  async createProduct({ id, name, brand = 'Nike', price, image, sizes }) {
+    const conn = await this.pool.getConnection();
+    try {
+      await conn.beginTransaction();
+      await conn.query(
+        'INSERT INTO products (id, name, brand, price, image) VALUES (?, ?, ?, ?, ?)',
+        [id, name, brand, Number(price), image || null]
+      );
+      for (const s of sizes) {
+        await conn.query(
+          'INSERT INTO product_sizes (product_id, size, stock) VALUES (?, ?, ?)',
+          [id, String(s.size), Math.max(0, Number(s.stock || 0))]
+        );
+      }
+      await conn.commit();
+      return this.getProductById(id);
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    } finally {
+      conn.release();
+    }
+  }
+
+  /**
+   * Memperbarui harga dan stok ukuran produk di MySQL (Khusus Admin)
+   */
+  async updateProduct(id, { price, sizes }) {
+    const conn = await this.pool.getConnection();
+    try {
+      await conn.beginTransaction();
+      const [existing] = await conn.query('SELECT id FROM products WHERE id = ? LIMIT 1', [id]);
+      if (!existing[0]) {
+        await conn.rollback();
+        return null;
+      }
+
+      if (price !== undefined) {
+        await conn.query('UPDATE products SET price = ? WHERE id = ?', [Number(price), id]);
+      }
+
+      if (Array.isArray(sizes)) {
+        for (const s of sizes) {
+          await conn.query(
+            `INSERT INTO product_sizes (product_id, size, stock) VALUES (?, ?, ?)
+             ON DUPLICATE KEY UPDATE stock = VALUES(stock)`,
+            [id, String(s.size), Math.max(0, Number(s.stock || 0))]
+          );
+        }
+      }
+
+      await conn.commit();
+      return this.getProductById(id);
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    } finally {
+      conn.release();
+    }
+  }
+
+  /**
    * Mengambil daftar seluruh transaksi beserta item-itemnya
    */
   async getTransactions() {

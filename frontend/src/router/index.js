@@ -12,6 +12,7 @@ import { useAuthStore } from '../stores/auth';
 import LoginView from '../views/LoginView.vue';
 import PosView from '../views/PosView.vue';
 import AuditView from '../views/AuditView.vue';
+import AdminProductsView from '../views/AdminProductsView.vue';
 import ForbiddenView from '../views/ForbiddenView.vue';
 
 const routes = [
@@ -23,7 +24,16 @@ const routes = [
   },
   {
     path: '/',
-    redirect: '/pos'
+    redirect: () => {
+      const authStore = useAuthStore();
+      return authStore.isAdmin ? '/admin' : '/pos';
+    }
+  },
+  {
+    path: '/admin',
+    name: 'AdminDashboard',
+    component: AdminProductsView,
+    meta: { requiresAuth: true, allowedRoles: ['admin'] } // Khusus Admin (RBAC 403)
   },
   {
     path: '/pos',
@@ -56,7 +66,7 @@ router.beforeEach((to, from, next) => {
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
     next('/login'); // Lempar ke halaman login jika belum punya token
   } else if (to.meta.guestOnly && authStore.isAuthenticated) {
-    next('/pos');   // Lempar ke halaman kasir jika sudah login
+    next(authStore.isAdmin ? '/admin' : '/pos');   // Arahkan sesuai peran jika sudah login
   } else if (to.meta.allowedRoles && !to.meta.allowedRoles.includes(authStore.user?.role)) {
     next('/403');   // Tolak akses jika peran tidak diizinkan (403 Forbidden)
   } else {
