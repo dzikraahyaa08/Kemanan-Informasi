@@ -7,8 +7,6 @@
  * ============================================================================
  */
 
-import bcrypt from 'bcryptjs';
-
 // Data katalog awal sepatu khusus 1 brand (Nike) beserta stok per ukuran (EU 40-43)
 export const initialShoes = [
   {
@@ -64,30 +62,6 @@ export const initialShoes = [
     image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80'
   }
 ];
-
-/**
- * Membuat daftar akun default dengan password yang sudah di-hash menggunakan Bcrypt
- * (10 putaran salt) sehingga password asli tidak pernah disimpan dalam bentuk teks biasa.
- */
-export function getSeedUsers() {
-  const salt = bcrypt.genSaltSync(10);
-  return [
-    {
-      id: 'usr_admin',
-      username: 'admin',
-      password: bcrypt.hashSync('admin123', salt),
-      name: 'Administrator',
-      role: 'admin'
-    },
-    {
-      id: 'usr_kasir',
-      username: 'kasir',
-      password: bcrypt.hashSync('kasir123', salt),
-      name: 'Staff Kasir',
-      role: 'cashier'
-    }
-  ];
-}
 
 /**
  * Membuat data riwayat awal untuk tabel Audit Keamanan (A5)
@@ -147,7 +121,7 @@ export function getInitialAuditLogs() {
  */
 export function getInitialDB() {
   return {
-    users: getSeedUsers(),
+    users: [],
     products: JSON.parse(JSON.stringify(initialShoes)),
     transactions: [],
     storeSettings: {

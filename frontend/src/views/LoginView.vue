@@ -132,33 +132,16 @@
           </button>
         </form>
 
-        <!-- Quick Demo Trigger -->
-        <div class="mt-7 pt-4 border-t border-slate-100 w-full space-y-2 text-center text-[11px]">
-          <p class="text-slate-400">Akun: <strong>admin</strong> / <strong>admin123</strong> | <strong>kasir</strong> / <strong>kasir123</strong></p>
-          <div class="flex flex-wrap justify-center gap-2 pt-1">
-            <button
-              type="button"
-              @click="fillAdmin"
-              class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium transition"
-            >
-              Auto-fill Admin
-            </button>
-            <button
-              type="button"
-              @click="fillKasir"
-              class="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg font-medium border border-amber-200 transition"
-            >
-              Auto-fill Kasir
-            </button>
-            <button
-              type="button"
-              @click="triggerDemoLockout"
-              class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg font-medium border border-red-200 transition"
-              title="Klik untuk langsung mensimulasikan kondisi Terkunci A5 di depan dosen"
-            >
-              ⚡ Tes Lockout A5
-            </button>
-          </div>
+        <!-- Demo Simulasi Lockout A5 -->
+        <div class="mt-7 pt-4 border-t border-slate-100 w-full text-center text-[11px]">
+          <button
+            type="button"
+            @click="triggerDemoLockout"
+            class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg font-medium border border-red-200 transition"
+            title="Klik untuk mensimulasikan kondisi Terkunci A5"
+          >
+            ⚡ Tes Lockout A5
+          </button>
         </div>
       </div>
 
@@ -183,9 +166,9 @@ import api from '../api';
 const router = useRouter();
 const authStore = useAuthStore();
 
-// State input form login
-const username = ref('admin');
-const password = ref('admin123');
+// State input form login (kosong; kredensial hanya disimpan di database MySQL)
+const username = ref('');
+const password = ref('');
 const loading = ref(false);
 const errorMsg = ref('');
 
@@ -193,17 +176,6 @@ const errorMsg = ref('');
 const isLocked = ref(false);
 const remainingSeconds = ref(0);
 let timer = null;
-
-// Mengisi cepat akun admin / kasir untuk kemudahan pengujian
-function fillAdmin() {
-  username.value = 'admin';
-  password.value = 'admin123';
-}
-
-function fillKasir() {
-  username.value = 'kasir';
-  password.value = 'kasir123';
-}
 
 // Memulai penghitung waktu mundur (countdown) saat akun terkunci
 function startCountdown(seconds) {

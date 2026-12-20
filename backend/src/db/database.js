@@ -8,8 +8,7 @@
  */
 
 import mysql from 'mysql2/promise';
-import bcrypt from 'bcryptjs';
-import { getInitialAuditLogs, getSeedUsers, initialShoes } from './seed.js';
+import { getInitialAuditLogs, initialShoes } from './seed.js';
 
 const DB_CONFIG = {
   host: process.env.DB_HOST || '127.0.0.1',
@@ -143,33 +142,10 @@ class Database {
   }
 
   /**
-   * Mengisi data awal jika tabel users, products, atau audit_logs masih kosong
+   * Mengisi data awal produk & log audit jika masih kosong.
+   * Data akun pengguna (users) dikelola langsung di database MySQL (tanpa hardcode di kode).
    */
   async seedIfEmpty() {
-    const [[userCount]] = await this.pool.query('SELECT COUNT(*) AS cnt FROM users');
-    if (userCount.cnt === 0) {
-      for (const u of getSeedUsers()) {
-        await this.pool.query(
-          'INSERT INTO users (id, username, password, name, role) VALUES (?, ?, ?, ?, ?)',
-          [u.id, u.username, u.password, u.name, u.role]
-        );
-      }
-    } else {
-      // Pastikan hash akun bawaan valid
-      const [rows] = await this.pool.query("SELECT username, password FROM users WHERE username IN ('admin', 'kasir')");
-      const adminRow = rows.find(r => r.username === 'admin');
-      const kasirRow = rows.find(r => r.username === 'kasir');
-      if (!adminRow || !kasirRow || !bcrypt.compareSync('admin123', adminRow.password) || !bcrypt.compareSync('kasir123', kasirRow.password)) {
-        for (const u of getSeedUsers()) {
-          await this.pool.query(
-            `INSERT INTO users (id, username, password, name, role) VALUES (?, ?, ?, ?, ?)
-             ON DUPLICATE KEY UPDATE password = VALUES(password), name = VALUES(name), role = VALUES(role)`,
-            [u.id, u.username, u.password, u.name, u.role]
-          );
-        }
-      }
-    }
-
     const [[prodCount]] = await this.pool.query('SELECT COUNT(*) AS cnt FROM products');
     if (prodCount.cnt === 0) {
       for (const p of initialShoes) {
