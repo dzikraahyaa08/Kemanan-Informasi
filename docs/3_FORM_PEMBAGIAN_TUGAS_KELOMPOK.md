@@ -1,62 +1,16 @@
 # FORM PEMBAGIAN TUGAS KELOMPOK
-**Mata Kuliah**: Keamanan Informasi / Rekayasa Perangkat Lunak  
-**Judul Tugas Besar**: Implementasi Konsep A5 pada Sistem Web Kasir Sepatu Nike  
-**Nama Kelompok**: Kelompok POS Keamanan Informasi  
-**Kelas / Semester**: TI-2024 / Semester 5  
+**Mata Kuliah:** Keamanan Informasi  
+**Judul Tugas Besar:** Penerapan Konsep A5 pada Setiap Proses Aplikasi Web Kasir Sepatu Nike (KicksVault POS)  
+**Dosen Pengampu:** Novriyanto, S.T., M.Sc.  
+**Program Studi:** Teknik Informatika — UIN Sultan Syarif Kasim Riau  
 
 ---
 
-### A. IDENTITAS ANGGOTA KELOMPOK
+### TABEL PEMBAGIAN TUGAS & KONTRIBUSI KONSEP A5
 
-| No | Nama Lengkap Mahasiswa | NIM / NPM | Peran Utama (*Role*) | Persentase Kontribusi |
-|:--:|:-----------------------|:---------:|:---------------------|:---------------------:|
-| 1  | [Nama Ketua Kelompok]   | [NIM 1]   | Project Lead & Security Backend | 25% |
-| 2  | [Nama Anggota 2]       | [NIM 2]   | Frontend Developer (Vue.js) | 25% |
-| 3  | [Nama Anggota 3]       | [NIM 3]   | Database & API Integration  | 25% |
-| 4  | [Nama Anggota 4]       | [NIM 4]   | Security Testing & Dokumentasi | 25% |
-
-*Catatan: Ganti nama dan NIM di atas sesuai nama kelompok Anda.*
-
----
-
-### B. RINCIAN DISTRIBUSI PEKERJAAN
-
-#### 1. Mahasiswa 1: [Nama Ketua Kelompok] (Project Lead & Security Backend)
-- **Tanggung Jawab**:
-  - Merancang arsitektur backend menggunakan Node.js dan Express.
-  - Mengimplementasikan konsep A5: **Authentication** (Bcrypt Salting & JWT generation).
-  - Mengimplementasikan konsep A5: **Authorization** (Middleware `authenticateToken`).
-  - Mengonfigurasi secret key dan masa kedaluwarsa sesi token.
-
-#### 2. Mahasiswa 2: [Nama Anggota 2] (Frontend Developer)
-- **Tanggung Jawab**:
-  - Membangun antarmuka pengguna (*User Interface*) berbasis Vue.js 3 dan Tailwind CSS.
-  - Membangun halaman login responsif beserta penanganan pesan error autentikasi.
-  - Membangun layar kasir satu halaman (*single-view*) untuk katalog sepatu Nike dan keranjang belanja.
-  - Mengimplementasikan proteksi rute frontend menggunakan *Navigation Guards* Vue Router.
-
-#### 3. Mahasiswa 3: [Nama Anggota 3] (Database & API Integration)
-- **Tanggung Jawab**:
-  - Menyusun struktur database katalog sepatu Nike (Air Force 1, Dunk Low, Jordan 1, Air Max 90).
-  - Menghubungkan komunikasi data antara Frontend dan Backend menggunakan Axios HTTP Client.
-  - Mengimplementasikan logika pemotongan stok sepatu per ukuran (EU 40–43) saat checkout.
-  - Membangun komponen cetak struk nota belanja (*thermal print format*).
-
-#### 4. Mahasiswa 4: [Nama Anggota 4] (Security Testing & Dokumentasi)
-- **Tanggung Jawab**:
-  - Mengimplementasikan konsep A5: **Accountability & Audit Trail** (`audit_log.json`).
-  - Melakukan pengujian keamanan (*security testing*): pengujian bypass token, pengujian input negatif, dan brute-force login.
-  - Menyusun dokumen penjelasan A5 pada setiap proses sistem.
-  - Menyusun dokumen arsitektur keamanan dan panduan wawancara individu.
-
----
-
-### C. LEMBAR PENGESAHAN KELOMPOK
-
-Kami menyatakan bahwa seluruh anggota yang tercantum di atas telah berkontribusi aktif dan memahami alur kerja serta implementasi keamanan A5 pada sistem yang kami bangun.
-
-Tanggal: 24 November 2026  
-
-| Mahasiswa 1 (Ketua) | Mahasiswa 2 | Mahasiswa 3 | Mahasiswa 4 |
-|:---:|:---:|:---:|:---:|
-| <br><br>*( .................................. )* | <br><br>*( .................................. )* | <br><br>*( .................................. )* | <br><br>*( .................................. )* |
+| No | Nama Mahasiswa | NIM | Peran | Rincian Tugas & Kontribusi Nyata | Paraf |
+|:--:|:---------------|:---:|:------|:---------------------------------|:-----:|
+| 1 | Sandi Setianto | `12450112077` | **Ketua & Security Specialist** | Merancang arsitektur A5 backend (`server.js`, `auth.controller.js`, `auth.middleware.js`, `rateLimiter.middleware.js`); implementasi **Authentication** (Bcrypt, JWT, mitigasi Brute Force Lockout 60 detik / `429`), **Authorization** (`authenticateToken`, RBAC `authorizeRoles('admin')` / `403`), dan pengujian keamanan API (`401`, `403`, `404`). | `[.......]` |
+| 2 | Dzikra Ahyaa Tsabitah | `12450120192` | **Frontend Dev (Storefront / Kasir)** | Membangun halaman Login, katalog sepatu Nike, keranjang kasir, dan struk nota (`LoginView.vue`, `PosView.vue`, `ReceiptModal.vue`); menerapkan **Authentication** (tampilan lockout 60 detik & penyimpanan JWT di `stores/auth.js`), **Access Control** (interceptor Axios header `Bearer` serta pemisahan `401` vs `403` di `api/index.js`, validasi batas stok EU 40–43 & nominal uang bayar), dan **Accountability** (tampilan identitas kasir pada struk nota). | `[.......]` |
+| 3 | Nabila Putri Ramadhani | `12450120162` | **Frontend Dev (Admin Panel & Audit)** | Mengembangkan halaman Admin Dashboard & Kelola Stok (`AdminProductsView.vue`), `Navbar.vue`, dan Pusat Audit Keamanan (`AuditView.vue`); menerapkan **Authorization** (Vue Router *Navigation Guard* `router.beforeEach`, penyembunyian menu `v-if="isAdmin"`, halaman **Error 403 Forbidden** `ForbiddenView.vue`) serta **Auditing** (statistik KPI, filter 5A/Severity, Export CSV, Reset Log, & verifikasi log audit). | `[.......]` |
+| 4 | Melissa Amanda | `12450120517` | **Database & Tech Writer** | Merancang & menghubungkan database relasional MySQL XAMPP (`db_kasir_nike_a5.sql`, `database.js`, `seed.js`: 6 tabel termasuk `users`, `transactions`, `audit_logs`); menerapkan **Authentication & Authorization** (hash Bcrypt & `role ENUM`), **Access Control** (*parameterized query* anti SQL Injection, transaksi SQL `FOR UPDATE`, Anti Price Tampering di `transaction.validation.js`), **Accountability** (`cashier_id` FK & `cashier_name`), **Auditing** (`audit_logs`), serta menyusun laporan tugas besar dan berkas administrasi tim. | `[.......]` |

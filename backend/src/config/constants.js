@@ -13,7 +13,7 @@ export const PORT = process.env.PORT || 5000;
 export const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_pos_key_2026';
 
 // Masa berlaku token sesi login (7 hari) - Pilar A5: Administration / Session Management
-export const JWT_EXPIRES_IN = '7d';
+export const JWT_EXPIRES_IN = '1h';
 
 // Batas maksimal salah password sebelum akun dikunci (3 kali) - Pilar A5: Authentication
 export const MAX_LOGIN_ATTEMPTS = 3;
